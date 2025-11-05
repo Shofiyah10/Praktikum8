@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tentang Kami - Website Sekolah</title>
+  <!-- Bootstrap 5.3.3 CSS Local -->
+  <link href="../bootstrap-5.3.3-dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <style>
+    :root {
+      --primary-color: #8B0000;        /* Dark Red */
+      --secondary-color: #B71C1C;      /* Red 900 */
+      --accent-color: #FFD54F;         /* Soft Gold */
+      --background-primary: #FAFAFA;   /* Off White */
+      --background-secondary: #F5F5F5; /* Light Gray */
+      --text-primary: #212121;         /* Charcoal Black */
+      --text-light: #FFFFFF;           /* White */
+      --border-color: #E0E0E0;         /* Border Light Gray */
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--text-primary);
+      background-color: var(--background-primary);
+      line-height: 1.6;
+    }
+    .navbar { background-color: var(--primary-color) !important; box-shadow: 0 2px 10px rgba(139, 0, 0, 0.2); }
+    .navbar-brand { font-weight: bold; color: var(--text-light) !important; }
+    .navbar-nav .nav-link { color: var(--text-light) !important; font-weight: 500; transition: color 0.3s ease; }
+    .navbar-nav .nav-link:hover { color: var(--accent-color) !important; }
+    .navbar-nav .nav-link.active { color: var(--accent-color) !important; font-weight: 500; }
+    .hero-section { background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); color: var(--text-light); padding: 80px 0; margin-bottom: 50px; text-align: center; }
+    .hero-section h1 { font-weight: 700; margin-bottom: 20px; }
+    .hero-section .lead { font-size: 1.25rem; opacity: 0.9; }
+    .section-title { position: relative; margin-bottom: 40px; padding-bottom: 15px; color: var(--primary-color); text-align: center; }
+    .section-title::after { content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 80px; height: 3px; background-color: var(--primary-color); }
+    .team-member { transition: transform 0.3s ease; margin-bottom: 30px; }
+    .team-member:hover { transform: translateY(-10px); }
+    .team-card { background-color: var(--background-secondary); border: 1px solid var(--border-color); border-radius: 10px; transition: all 0.3s ease; height: 100%; }
+    .team-card:hover { box-shadow: 0 10px 25px rgba(139, 0, 0, 0.1); border-color: var(--secondary-color); }
+    .member-img { width: 150px; height: 150px; object-fit: cover; border: 5px solid var(--background-primary); box-shadow: 0 5px 15px rgba(0,0,0,0.1); background-color: #e9ecef; transition: all 0.3s ease; cursor: pointer; }
+    .member-img:hover { transform: scale(1.05); border-color: var(--primary-color); }
+    .member-name { color: var(--primary-color); font-weight: 600; margin-bottom: 5px; cursor: pointer; transition: color 0.3s ease; }
+    .member-name:hover { color: var(--secondary-color); }
+    .member-role { color: var(--secondary-color); font-size: 0.9rem; margin-bottom: 15px; }
+    .social-links a { display: inline-block; width: 36px; height: 36px; background: linear-gradient(45deg, #405DE6, #5851DB, #833AB4, #C13584, #E1306C, #FD1D1D); color: var(--text-light); border-radius: 50%; text-align: center; line-height: 36px; margin: 0 5px; transition: all 0.3s ease; text-decoration: none; }
+    .social-links a:hover { transform: scale(1.1); color: var(--text-light); }
+    .footer { background-color: var(--primary-color); color: var(--text-light); padding: 30px 0 20px; margin-top: 50px; }
+    .footer h5 { color: var(--accent-color); margin-bottom: 20px; }
+    .footer a { color: var(--text-light); text-decoration: none; transition: color 0.3s ease; }
+    .footer a:hover { color: var(--accent-color); }
+    .footer-links li { margin-bottom: 8px; }
+    .footer-social a { display: inline-block; width: 36px; height: 36px; background-color: rgba(255, 255, 255, 0.1); color: var(--text-light); border-radius: 50%; text-align: center; line-height: 36px; margin: 0 5px; transition: all 0.3s ease; }
+    .footer-social a:hover { background-color: var(--accent-color); color: var(--primary-color); }
+    .back-to-top { position: fixed; bottom: 20px; right: 20px; background-color: var(--primary-color); color: var(--text-light); width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; opacity: 0; transition: all 0.3s ease; z-index: 1000; box-shadow: 0 4px 10px rgba(139, 0, 0, 0.3); }
+    .back-to-top:hover { background-color: var(--secondary-color); color: var(--text-light); }
+    .back-to-top.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <i class="bi bi-house-fill me-2"></i>Website Sekolah
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link active" href="about.html">About Us</a></li>
+          <li class="nav-item"><a class="nav-link" href="kontak.html">Kontak</a></li>
+          <li class="nav-item"><a class="nav-link" href="profile.html">profile</a></li>
+          <li class="nav-item"><a class="nav-link" href="fasilitas.html">Fasilitas</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container">
+      <h1 class="display-4 fw-bold mb-4">Tentang Kelompok Kami</h1>
+      <p class="lead">halo guys</p>
+    </div>
+  </section>
+
+  <!-- Team Section -->
+  <section class="team-section py-5">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-8 text-center mb-5">
+          <h2 class="section-title">Anggota Kelompok 3</h2>
+          <p class="text-muted">Klik foto atau nama untuk melihat biodata lengkap</p>
+        </div>
+      </div>
+      
+      <div class="row">
+        <!-- Anggota 1 -->
+        <div class="col-md-6 col-lg-4 text-center team-member">
+          <div class="team-card card h-100">
+            <div class="card-body p-4">
+              <a href="../Artikel/artikel_sopi/artikel_sopi.html">
+                <img src="../web_sekolah/foto/foto_profile/shofiyah.jpg" alt="Shofiyah Rosyadah" class="member-img rounded-circle mx-auto mb-3">
+              </a>
+              <a href="../Artikel/artikel_sopi/artikel_sopi.html" class="text-decoration-none">
+                <h5 class="member-name">Shofiyah Rosyadah</h5>
+              </a>
+              <p class="member-role">Anggota</p>
+              <div class="social-links mt-3">
+                <a href="https://www.instagram.com/shfyaahhh_"><i class="bi bi-instagram"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Anggota 2 -->
+        <div class="col-md-6 col-lg-4 text-center team-member">
+          <div class="team-card card h-100">
+            <div class="card-body p-4">
+              <a href="../Artikel/artikel_nela/artikel_naila.html">
+                <img src="../web_sekolah/foto/foto_profile/naila.jpg" alt="Nailha Dinda Aprilia" class="member-img rounded-circle mx-auto mb-3">
+              </a>
+              <a href="../Artikel/artikel_nela/artikel_naila.html" class="text-decoration-none">
+                <h5 class="member-name">Nailha Dinda Aprilia</h5>
+              </a>
+              <p class="member-role">Anggota</p>
+              <div class="social-links mt-3">
+                <a href="https://www.instagram.com/dndanylaa"><i class="bi bi-instagram"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Anggota 3 -->
+        <div class="col-md-6 col-lg-4 text-center team-member">
+          <div class="team-card card h-100">
+            <div class="card-body p-4">
+              <a href="../Artikel/artikel_melda/artikel_melda.html">
+                <img src="../web_sekolah/foto/foto_profile/melda.jpg" alt="Melda Auliyah Zakinah" class="member-img rounded-circle mx-auto mb-3">
+              </a>
+              <a href="../Artikel/artikel_melda/artikel_melda.html" class="text-decoration-none">
+                <h5 class="member-name">Melda Auliyah Zakinah</h5>
+              </a>
+              <p class="member-role">Anggota</p>
+              <div class="social-links mt-3">
+                <a href="https://www.instagram.com/mldaulza_"><i class="bi bi-instagram"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Anggota 4 -->
+        <div class="col-md-6 col-lg-4 text-center team-member">
+          <div class="team-card card h-100">
+            <div class="card-body p-4">
+              <a href="../Artikel/artikel_fira/tugas/artikel.html">
+                <img src="../web_sekolah/foto/foto_profile/fira.jpg" alt="Alfira Resky Pratiwi" class="member-img rounded-circle mx-auto mb-3">
+              </a>
+              <a href="../Artikel/artikel_fira/tugas/artikel.html" class="text-decoration-none">
+                <h5 class="member-name">Alfira Resky Pratiwi</h5>
+              </a>
+              <p class="member-role">Anggota</p>
+              <div class="social-links mt-3">
+                <a href="https://www.instagram.com/frrzprtw"><i class="bi bi-instagram"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Anggota 5 -->
+        <div class="col-md-6 col-lg-4 text-center team-member">
+          <div class="team-card card h-100">
+            <div class="card-body p-4">
+              <a href="../Artikel/artikel_nurhaliza/Artikel.html">
+                <img src="../web_sekolah/foto/foto_profile/nurhaliza.jpg" alt="Nurhaliza" class="member-img rounded-circle mx-auto mb-3">
+              </a>
+              <a href="../Artikel/artikel_nurhaliza/Artikel.html" class="text-decoration-none">
+                <h5 class="member-name">Nurhaliza</h5>
+              </a>
+              <p class="member-role">Anggota</p>
+              <div class="social-links mt-3">
+                <a href="https://www.instagram.com/hlyz.nr"><i class="bi bi-instagram"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Anggota 6 -->
+        <div class="col-md-6 col-lg-4 text-center team-member">
+          <div class="team-card card h-100">
+            <div class="card-body p-4">
+              <a href="andi_tegar.html">
+                <img src="../web_sekolah/foto/foto_profile/andi_tegar.jpg" alt="Andi Tegar" class="member-img rounded-circle mx-auto mb-3">
+              </a>
+              <a href="andi_tegar.html" class="text-decoration-none">
+                <h5 class="member-name">Andi Tegar</h5>
+              </a>
+              <p class="member-role">Anggota</p>
+              <div class="social-links mt-3">
+                <a href="#"><i class="bi bi-instagram"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Form Kritik & Saran (baru) ===== -->
+  <section class="py-5 bg-light" id="kritik-saran">
+    <div class="container">
+      <h2 class="section-title">Kritik & Saran</h2>
+      <p class="text-muted text-center mb-4">Masukan kamu sangat berarti untuk kami.</p>
+
+      <div id="ks-alert" class="alert d-none" role="alert"></div>
+
+      <form id="ks-form" class="card shadow-sm border-0" novalidate>
+        <!-- honeypot (anti-bot) -->
+        <div style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden">
+          <label>Website (abaikan)</label>
+          <input type="text" name="website" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="card-body p-4">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">Nama Lengkap *</label>
+              <input class="form-control" type="text" name="nama" required minlength="2" maxlength="80">
+              <div class="invalid-feedback">Nama minimal 2 karakter.</div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Email *</label>
+              <input class="form-control" type="email" name="email" required maxlength="120">
+              <div class="invalid-feedback">Email tidak valid.</div>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Subjek *</label>
+              <input class="form-control" type="text" name="subjek" required minlength="3" maxlength="120">
+              <div class="invalid-feedback">Subjek minimal 3 karakter.</div>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Pesan *</label>
+              <textarea class="form-control" name="pesan" rows="5" required minlength="10" maxlength="3000"></textarea>
+              <div class="invalid-feedback">Pesan minimal 10 karakter.</div>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Rating (opsional)</label>
+              <select class="form-select" name="rating">
+                <option value="">Pilih rating...</option>
+                <option value="5">⭐⭐⭐⭐⭐ (5)</option>
+                <option value="4">⭐⭐⭐⭐ (4)</option>
+                <option value="3">⭐⭐⭐ (3)</option>
+                <option value="2">⭐⭐ (2)</option>
+                <option value="1">⭐ (1)</option>
+              </select>
+            </div>
+          </div>
+
+          <input type="hidden" name="sumber" value="about-us">
+
+          <div class="mt-4 d-flex justify-content-center gap-2">
+            <button class="btn btn-dark px-4" type="submit" id="ks-submit"><i class="bi bi-send me-1"></i>Kirim</button>
+            <button class="btn btn-outline-secondary px-4" type="reset">Reset</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+  <!-- ===== /Form Kritik & Saran ===== -->
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4 mb-4">
+          <h5>Tentang Kami</h5>
+          <p>halow</p>
+        </div>
+        <div class="col-md-4 mb-4">
+          <h5>Tautan Cepat</h5>
+          <ul class="list-unstyled footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="kontak.html">Kontak</a></li>
+            <li><a href="profile.html">profile</a></li>
+            <li><a href="fasilitas.html">Fasilitas</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4 mb-4">
+          <h5>Kontak</h5>
+          <ul class="list-unstyled">
+            <li><i class="bi bi-geo-alt me-2"></i> Jl. Pendidikan No. 123, Kota Pendidikan</li>
+            <li><i class="bi bi-telephone me-2"></i> (021) 1234-5678</li>
+            <li><i class="bi bi-envelope me-2"></i> info@sekolahkami.sch.id</li>
+          </ul>
+        </div>
+      </div>
+      <hr class="bg-light my-4">
+      <div class="row align-items-center">
+        <div class="col-md-6">
+          <p class="mb-0">&copy; 2023 Website Sekolah. All rights reserved.</p>
+        </div>
+        <div class="col-md-6 text-md-end">
+          <div class="footer-social">
+            <a href="#"><i class="bi bi-instagram"></i></a>
+            <a href="#"><i class="bi bi-facebook"></i></a>
+            <a href="#"><i class="bi bi-twitter"></i></a>
+            <a href="#"><i class="bi bi-youtube"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <a href="#" class="back-to-top">
+    <i class="bi bi-arrow-up"></i>
+  </a>
+
+  <!-- Bootstrap 5.3.3 JS Local -->
+  <script src="../bootstrap-5.3.3-dist/js/bootstrap.bundle.min.js"></script>
+  
+  <script>
+  (function(){
+    const form = document.getElementById('ks-form');
+    const alertBox = document.getElementById('ks-alert');
+    const btn = document.getElementById('ks-submit');
+
+    const show = (type, msg) => {
+      alertBox.className = 'alert alert-' + type;
+      alertBox.textContent = msg;
+      alertBox.classList.remove('d-none');
+    };
+    const clear = () => { alertBox.className = 'alert d-none'; alertBox.textContent = ''; };
+
+    form.addEventListener('submit', async (e)=>{
+      e.preventDefault(); clear();
+      btn.disabled = true;
+
+      try {
+        const fd = new FormData(form);
+
+        // >>> GANTI SALAH SATU DARI DUA BARIS INI SESUAI BASE URL-MU <<<
+        const url = '/api/kritiksaran_create.php';           // kalau about.html = projekku.local/about.html
+        // const url = '/projekku/api/kritiksaran_create.php'; // kalau about.html = projekku.local/projekku/about.html
+
+        const resp = await fetch(url, { method:'POST', body: fd });
+
+        // tampilkan error server biar ketahuan masalahnya
+        const raw = await resp.text();
+        let data = {};
+        try { data = JSON.parse(raw); } catch(e) {}
+        if (!resp.ok || data.status !== 'ok') {
+          show('danger', data.error || raw || 'Gagal mengirim data.');
+          return;
+        }
+
+        form.reset();
+        show('success','Terima kasih! Kritik & saran kamu sudah dikirim.');
+      } catch (err) {
+        show('danger','Tidak dapat terhubung ke server.');
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    form.addEventListener('reset', clear);
+  })();
+</script>
+
+
+  <!-- Script submit form Kritik & Saran -->
+  <script>
+    (function(){
+      const form = document.getElementById('ks-form');
+      const alertBox = document.getElementById('ks-alert');
+      const btn = document.getElementById('ks-submit');
+
+      const show = (type, msg) => {
+        alertBox.className = 'alert alert-' + type;
+        alertBox.textContent = msg;
+        alertBox.classList.remove('d-none');
+      };
+      const clear = () => { alertBox.className = 'alert d-none'; alertBox.textContent = ''; };
+      const setBad = (el, bad) => el.classList.toggle('is-invalid', bad);
+
+      form.addEventListener('submit', async (e)=>{
+        e.preventDefault(); clear();
+
+        // validasi ringan di sisi klien
+        const nama   = form.nama.value.trim();
+        const email  = form.email.value.trim();
+        const subjek = form.subjek.value.trim();
+        const pesan  = form.pesan.value.trim();
+        const rating = form.rating.value;
+
+        let ok = true;
+        setBad(form.nama,   nama.length < 2);      if (nama.length < 2) ok = false;
+        setBad(form.email, !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)); if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) ok = false;
+        setBad(form.subjek, subjek.length < 3);    if (subjek.length < 3) ok = false;
+        setBad(form.pesan,  pesan.length < 10);    if (pesan.length < 10) ok = false;
+        if (rating && !['1','2','3','4','5'].includes(rating)) { ok = false; show('danger','Rating tidak valid.'); }
+
+        // honeypot
+        const website = form.querySelector('input[name="website"]');
+        if (website && website.value.trim() !== '') { ok = false; show('danger','Terindikasi bot.'); }
+
+        if (!ok) { show('danger','Periksa kembali isian yang ditandai.'); return; }
+
+        btn.disabled = true;
+        try {
+          const fd = new FormData(form);
+          // Kirim ke endpoint relatif. Jika HTML dan folder api/ sejajar, ini sudah benar.
+          const resp = await fetch('/projekku/api/kritiksaran_create.php', { method:'POST', body: fd });
+          const data = await resp.json().catch(()=> ({}));
+          if (!resp.ok || data.status !== 'ok') {
+            show('danger', data.error || 'Gagal mengirim data.');
+            return;
+          }
+          form.reset();
+          show('success','Terima kasih! Kritik & saran kamu sudah dikirim.');
+        } catch (err) {
+          show('danger','Tidak dapat terhubung ke server.');
+        } finally {
+          setTimeout(()=> btn.disabled = false, 1500);
+        }
+      });
+
+      form.addEventListener('reset', clear);
+    })();
+  </script>
+</body>
+</html>

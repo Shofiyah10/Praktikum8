@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Artikel - Tugas Pemrograman Web</title>
+  <link rel="stylesheet" href="../../bootstrap-5.3.3-dist/css/bootstrap.min.css">
+  <style>
+    body { background-color: #f9f5fc; scroll-behavior: smooth; }
+    .navbar { background-color: #b388eb; }
+    .navbar-brand { color: white; font-weight: bold;}
+    .nav-link { color: white; font-weight: normal; }
+    .nav-link:hover { color: #f3e5f5; }
+    .section { background: #fff; border-radius: 15px; padding: 30px; margin-bottom: 20px; box-shadow: 0 4px 10px rgba(0,0,0,.1); scroll-margin-top: 80px;}
+    footer { background: #b388eb; color: white; padding: 15px; text-align: center; border-radius: 10px; }
+    table, th, td { border: 1px solid #c9a7eb; border-collapse: collapse; }
+    th, td { padding: 8px; }
+    
+  </style>
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="#">ARTIKEL</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#biodata">Pengenalan Diri</a></li>
+          <li class="nav-item"><a class="nav-link" href="#pengalaman">Pengalaman</a></li>
+          <li class="nav-item"><a class="nav-link" href="#favorit">Mata Kuliah Favorit</a></li>
+          <li class="nav-item"><a class="nav-link" href="#dosen">Dosen</a></li>
+          <li class="nav-item"><a class="nav-link" href="#foto">Foto</a></li>
+          <li class="nav-item"><a class="nav-link" href="#teman">Teman</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  
+  <div id="biodata" class="container mt-4 section">
+    <h2 class="text-center" style="margin-bottom:20px;">Pengenalan Diri</h2>
+    <table class="table">
+      <tr><td><b>Nama</b></td><td>Shofiyah Rosyadah</td></tr>
+      <tr><td><b>NIM</b></td><td><u>240209500076</u></td></tr>
+      <tr><td><b>Kelas</b></td><td>PTIK C 2024</td></tr>
+      <tr><td><b>Alamat</b></td><td>Jl. Sepakat No. 80</td></tr>
+      <tr><td><b>Asal Sekolah</b></td><td>SMK Negeri 2 Maros</td></tr>
+      <tr><td><b>Motto</b></td><td>"Pilihan mayoritas belum tentu benar"</td></tr>
+    </table>
+  </div>
+
+  <div id="pengalaman" class="container section">
+    <h2 class="text-center" style="margin-bottom:20px;">Pengalaman Selama Perkuliahan di PTIK</h2>
+    <p>
+      Semester satu saya banyak diberikan tugas pemrograman menggunakan bahasa JAVA di Netbeans 
+      dan karena mulai terbiasa saya pun merasa bahwa saya menyukai bahasa JAVA. 
+      Hingga saya bertemu dengan project membuat koneksi JAVA dan MYSQL, 
+      dan dari situlah saya mulai membenci bahasa JAVA.
+    </p>
+    <p>
+      Di semester dua saya banyak diberikan tugas basis data berupa project dan laporannya. 
+      Meskipun project cukup banyak tapi saya tidak terlalu kepusingan karena mungkin sudah terbiasa 
+      pusing bertemu JAVA dan MYSQL di semester satu. 
+      Selain aktif di perkuliahan saya juga aktif mengikuti kepanitiaan HIMATIK-FT UNM 
+      seperti Academic Culture Orientation, Rapat Kerja, Seminar Nasional, dan ICE Skill Up. 
+      Dari kepanitiaan ini saya banyak belajar mengatur waktu, berdiskusi, dan memperbanyak relasi.
+    </p>
+  </div>
+
+  <div id="favorit" class="container section">
+    <h2 class="text-center" style="margin-bottom:20px;">Daftar Mata Kuliah Favorit</h2>
+    <ol>
+      <li>Keamanan Komputer</li>
+      <li>Kecerdasan Buatan</li>
+      <li>Jaringan Komputer</li>
+      <li>Pemrograman Web</li>
+      <li>Inovasi Teknologi</li>
+    </ol>
+  </div>
+
+  <div id="dosen" class="container section">
+    <h2 class="text-center" style="margin-bottom:20px;">Daftar Dosen</h2>
+    <ul>
+      <li>Dr. Eng. Muhammad Ayat Hidayat, S.T., M.T.</li>
+      <li>Dwi Anandari Sulaiman, S.Psi., M.Si.</li>
+      <li>Aulyah Zakilah Ifani, M.Kom</li>
+      <li>Alifya NFH, S.Pd., M.Pd.</li>
+    </ul>
+  </div>
+
+  <div id="foto" class="container section text-center">
+    <h2>Foto Saya</h2>
+    <img src="sopi_sopi.png" alt="Foto Mahasiswa" class="img-thumbnail" width="200">
+  </div>
+
+  <div id="teman" class="container section">
+    <h2 class="text-center" style="margin-bottom:20px;">Daftar Teman Satu Kelompok MK Pemrograman Web</h2>
+    <table class="table table-bordered">
+      <tr>
+        <th class="text-center align-middle" rowspan="2">No</th>
+        <th class="text-center align-middle" colspan="2">Nama</th>
+        <th class="text-center align-middle" rowspan="2">Jenis Kelamin</th>
+        <th class="text-center align-middle" rowspan="2">Alamat</th>
+        <th class="text-center align-middle" rowspan="2">Asal Sekolah</th>
+      </tr>
+      <tr>
+        <th class="text-center align-middle">Lengkap</th>
+        <th class="text-center align-middle">Panggilan</th>
+      </tr>
+      <tr>
+        <td>1</td><td>Nailha Dinda Aprilia</td><td>Nailha</td><td>Perempuan</td><td>Jl. Melati No. 12</td><td>SMK Negeri 1 Maros</td>
+      </tr>
+      <tr>
+        <td>2</td><td>Andi Imam Ardiansyah</td><td>Imam</td><td>Laki-laki</td><td>Jl. Kenanga No. 5</td><td>SMA Negeri 3 Gowa</td>
+      </tr>
+      <tr>
+        <td>3</td><td>Nabila Aulia</td><td>Ila</td><td>Perempuan</td><td>Jl. Cendana No. 8</td><td>SMA Negeri 7 Wajo</td>
+      </tr>
+    </table>
+  </div>
+
+  <footer>
+    <p>&copy; 2025  Shofiyah Rosyadah - Dibuat dengan 💜 (cinta) dan Bootstrap</p>
+  </footer>
+
+ <script src="../../bootstrap-5.3.3-dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

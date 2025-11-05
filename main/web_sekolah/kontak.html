@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kontak - Website Sekolah</title>
+
+  <!-- ✅ Bootstrap 5.3.3 -->
+  <link href="bootstrap-5.3.3-dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Google Font & Bootstrap Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    body {
+      background-color: #ffffff;
+      color: #212121;
+      font-family: 'Poppins', sans-serif;
+      line-height: 1.6;
+    }
+
+    /* ===== NAVBAR ===== */
+    .navbar {
+      background-color: #8B0000;
+    }
+    .navbar-brand, .navbar-nav .nav-link {
+      color: #fff !important;
+      font-weight: 500;
+    }
+    .navbar-nav .nav-link:hover {
+      color: #FFD54F !important;
+    }
+
+    /* ===== FORM DAN CARD ===== */
+    .form-container, .card {
+      background-color: #ffffff;
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      height: 100%;
+    }
+
+    .input-group {
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      background-color: #fafafa;
+      transition: all 0.2s ease;
+    }
+    .input-group:focus-within {
+      border-color: #8B0000;
+      box-shadow: 0 0 4px rgba(139,0,0,0.2);
+      background-color: #fff;
+    }
+    .input-group i {
+      color: #8B0000;
+      margin: 12px;
+    }
+
+    .btn-red {
+      background-color: #8B0000;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 20px;
+      width: 100%;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+    .btn-red:hover {
+      background-color: #B71C1C;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background-color: #8B0000;
+      color: #fff;
+      text-align: center;
+      padding: 15px 0;
+      margin-top: 40px;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand fw-semibold" href="#">SMKN 10 Makassar</a>
+      <button class="navbar-toggler text-white border-white" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+          <li class="nav-item"><a class="nav-link active" href="kontak.html">Kontak</a></li>
+          <li class="nav-item"><a class="nav-link" href="profile.html">Profil</a></li>
+          <li class="nav-item"><a class="nav-link" href="fasilitas.html">Fasilitas</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Konten -->
+  <div class="container my-5">
+    <h2 class="text-center mb-4" style="color:#8B0000;">Kontak Sekolah</h2>
+    <div class="row justify-content-center g-4 align-items-stretch">
+
+      <!-- Informasi Sekolah -->
+      <div class="col-lg-5 col-md-6 col-sm-12 d-flex">
+        <div class="card w-100 h-100">
+          <h5 class="mb-3" style="color:#8B0000;">Informasi Sekolah</h5>
+          <p><strong><i class="bi bi-envelope-fill me-2"></i>Gmail:</strong> smkn10makassar@gmail.com</p>
+          <p><strong><i class="bi bi-123 me-2"></i>NPSN:</strong> 69772517</p>
+          <p><strong><i class="bi bi-building-check me-2"></i>Status:</strong> Negeri</p>
+          <p><strong><i class="bi bi-book-half me-2"></i>Bentuk Pendidikan:</strong> SMK</p>
+          <p><strong><i class="bi bi-geo-alt-fill me-2"></i>Alamat:</strong> Jl. Pendidikan No. 45, Makassar</p>
+        </div>
+      </div>
+
+      <!-- Form Kirim Pesan -->
+      <div class="col-lg-5 col-md-6 col-sm-12 d-flex">
+        <div class="form-container w-100 h-100">
+          <h5 class="text-center mb-4" style="color:#8B0000;">Kirim Pesan</h5>
+
+          <!-- Notifikasi sukses -->
+          <div id="successMsg" class="alert alert-success d-none" role="alert">
+            ✅ Pesan kamu berhasil dikirim!
+          </div>
+
+          <form id="contactForm" novalidate>
+            <label for="nama" class="form-label">Nama Lengkap</label>
+            <div class="input-group mb-3">
+              <i class="bi bi-person-fill"></i>
+              <input type="text" id="nama" class="form-control" placeholder="Masukkan nama lengkap anda" required>
+            </div>
+
+            <label for="email" class="form-label">Alamat Email</label>
+            <div class="input-group mb-3">
+              <i class="bi bi-envelope-fill"></i>
+              <input type="email" id="email" class="form-control" placeholder="Masukkan email aktif" required>
+            </div>
+
+            <label for="pesan" class="form-label">Pesan Anda</label>
+            <div class="input-group mb-3 align-items-start">
+              <i class="bi bi-chat-dots-fill mt-2"></i>
+              <textarea id="pesan" class="form-control" rows="4" placeholder="Tulis pesan anda di sini..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn-red mt-4"><i class="bi bi-send-fill me-2"></i>Kirim Pesan</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 SMKN 10 Makassar. All rights reserved.</p>
+  </footer>
+
+  <!-- ✅ jQuery 3.7.1 dan Bootstrap JS 5.3.3 -->
+  <script src="jquery-3.7.1/jquery-3.7.1.min.js"></script>
+  <script src="bootstrap-5.3.3-dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // ===== Validasi Form & Pesan Sukses =====
+    $("#contactForm").on("submit", function(e) {
+      e.preventDefault();
+      const nama = $("#nama").val().trim();
+      const email = $("#email").val().trim();
+      const pesan = $("#pesan").val().trim();
+      const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+
+      if (!nama || !email || !pesan) {
+        alert("⚠️ Semua field harus diisi!");
+        return;
+      }
+      if (!emailPattern.test(email)) {
+        alert("📧 Alamat email tidak valid!");
+        return;
+      }
+
+      // Tampilkan notifikasi sukses
+      $("#successMsg").removeClass("d-none").hide().fadeIn();
+
+      // Reset form
+      this.reset();
+
+      // Sembunyikan notifikasi setelah 4 detik
+      setTimeout(() => {
+        $("#successMsg").fadeOut();
+      }, 4000);
+    });
+  </script>
+</body>
+</html>
